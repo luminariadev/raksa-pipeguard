@@ -4,7 +4,7 @@
 [![Release](https://github.com/luminariadev/raksa-pipeguard/actions/workflows/release.yml/badge.svg)](https://github.com/luminariadev/raksa-pipeguard/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Go](https://img.shields.io/badge/go-1.24%2B-00ADD8.svg)](https://go.dev/)
-[![Go Report Card](https://goreportcard.com/badge/github.com/luminariadev/raksa-pipeguard)](https://goreportcard.com/report/github.com/luminariadev/raksa-pipeguard)
+[![M8ven Score](https://m8ven.ai/badge/mcp/luminariadev/raksa-pipeguard)](https://m8ven.ai/mcp/luminariadev/raksa-pipeguard)
 [![SARIF 2.1.0](https://img.shields.io/badge/SARIF-2.1.0-4c1.svg)](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html)
 [![CycloneDX 1.5](https://img.shields.io/badge/CycloneDX-1.5-2ea44f.svg)](https://cyclonedx.org/)
 [![SPDX 2.3](https://img.shields.io/badge/SPDX-2.3-0e8a16.svg)](https://spdx.dev/)
