@@ -69,6 +69,12 @@ func TestMCPStdioLifecycleAndTools(t *testing.T) {
 	if len(listResp.Result.Tools) != 9 {
 		t.Fatalf("expected 9 listed tools, got %d", len(listResp.Result.Tools))
 	}
+	for _, tool := range listResp.Result.Tools {
+		wantOpen := tool.Name == "pipeguard_scan_deps" || tool.Name == "pipeguard_scan_repo" || tool.Name == "pipeguard_scan_image"
+		if !tool.Annotations.ReadOnlyHint || tool.Annotations.DestructiveHint || !tool.Annotations.IdempotentHint || tool.Annotations.OpenWorldHint != wantOpen {
+			t.Fatalf("unexpected annotations on %s: %+v (want openWorldHint=%v)", tool.Name, tool.Annotations, wantOpen)
+		}
+	}
 
 	hardenedText := extractToolText(t, lines[4])
 	if !strings.Contains(hardenedText, `"score": 100`) || !strings.Contains(hardenedText, `"grade": "A+"`) {

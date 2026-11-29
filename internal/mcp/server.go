@@ -49,10 +49,18 @@ type rpcError struct {
 	Message string `json:"message"`
 }
 
+type toolAnnotations struct {
+	ReadOnlyHint    bool `json:"readOnlyHint"`
+	DestructiveHint bool `json:"destructiveHint"`
+	IdempotentHint  bool `json:"idempotentHint"`
+	OpenWorldHint   bool `json:"openWorldHint"`
+}
+
 type toolDefinition struct {
-	Name        string         `json:"name"`
-	Description string         `json:"description"`
-	InputSchema map[string]any `json:"inputSchema"`
+	Name        string          `json:"name"`
+	Description string          `json:"description"`
+	InputSchema map[string]any  `json:"inputSchema"`
+	Annotations toolAnnotations `json:"annotations"`
 }
 
 type toolCallParams struct {
@@ -210,6 +218,12 @@ func ToolDefinitions() []toolDefinition {
 				},
 				"additionalProperties": false,
 			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    true,
+				DestructiveHint: false,
+				IdempotentHint:  true,
+				OpenWorldHint:   false,
+			},
 		},
 		{
 			Name:        "pipeguard_scan_secrets",
@@ -227,6 +241,12 @@ func ToolDefinitions() []toolDefinition {
 					"baseline_path":       map[string]any{"type": "string", "description": "Optional baseline JSON path to suppress existing fingerprints."},
 				},
 				"additionalProperties": false,
+			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    true,
+				DestructiveHint: false,
+				IdempotentHint:  true,
+				OpenWorldHint:   false,
 			},
 		},
 		{
@@ -249,6 +269,12 @@ func ToolDefinitions() []toolDefinition {
 				},
 				"additionalProperties": false,
 			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    true,
+				DestructiveHint: false,
+				IdempotentHint:  true,
+				OpenWorldHint:   true,
+			},
 		},
 		{
 			Name:        "pipeguard_generate_sbom",
@@ -261,6 +287,12 @@ func ToolDefinitions() []toolDefinition {
 					"format": map[string]any{"type": "string", "description": "SBOM format: cyclonedx (default) or spdx."},
 				},
 				"additionalProperties": false,
+			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    true,
+				DestructiveHint: false,
+				IdempotentHint:  true,
+				OpenWorldHint:   false,
 			},
 		},
 		{
@@ -277,6 +309,12 @@ func ToolDefinitions() []toolDefinition {
 				},
 				"additionalProperties": false,
 			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    true,
+				DestructiveHint: false,
+				IdempotentHint:  true,
+				OpenWorldHint:   false,
+			},
 		},
 		{
 			Name:        "pipeguard_scan_ci_workflow",
@@ -290,6 +328,12 @@ func ToolDefinitions() []toolDefinition {
 					"policy_path": map[string]any{"type": "string", "description": "Optional .pipeguard.yml waiver policy path."},
 				},
 				"additionalProperties": false,
+			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    true,
+				DestructiveHint: false,
+				IdempotentHint:  true,
+				OpenWorldHint:   false,
 			},
 		},
 		{
@@ -316,6 +360,12 @@ func ToolDefinitions() []toolDefinition {
 				},
 				"additionalProperties": false,
 			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    true,
+				DestructiveHint: false,
+				IdempotentHint:  true,
+				OpenWorldHint:   true,
+			},
 		},
 		{
 			Name:        "pipeguard_scan_image",
@@ -338,6 +388,12 @@ func ToolDefinitions() []toolDefinition {
 				},
 				"additionalProperties": false,
 			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    true,
+				DestructiveHint: false,
+				IdempotentHint:  true,
+				OpenWorldHint:   true,
+			},
 		},
 		{
 			Name:        "pipeguard_suggest_fix",
@@ -351,6 +407,12 @@ func ToolDefinitions() []toolDefinition {
 					"target":  map[string]any{"type": "string", "description": "Logical target path when using inline content."},
 				},
 				"additionalProperties": false,
+			},
+			Annotations: toolAnnotations{
+				ReadOnlyHint:    true,
+				DestructiveHint: false,
+				IdempotentHint:  true,
+				OpenWorldHint:   false,
 			},
 		},
 	}
